@@ -1,0 +1,93 @@
+.lesson-panel--topic-four .slide-stage__glow {
+  background: radial-gradient(circle, rgba(14, 116, 144, 0.12), transparent 68%);
+}
+
+.slide-body--topic-four {
+  display: grid;
+  gap: 1rem;
+}
+
+.slide-body--topic-four .content-card p,
+.slide-body--topic-four .callout-card p,
+.slide-body--topic-four .guru-card blockquote {
+  line-height: 1.75;
+}
+
+.topic-four-checklist,
+.technique-grid {
+  margin: 0;
+}
+
+.topic-four-checklist {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.1rem;
+}
+
+.topic-four-checklist li {
+  color: var(--topic-text);
+  line-height: 1.7;
+}
+
+.technique-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.technique-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.technique-card__header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.technique-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--topic-accent-strong);
+  font-weight: 800;
+}
+
+.technique-card h5,
+.technique-card p {
+  margin: 0;
+}
+
+.technique-card h5 {
+  font-size: 1rem;
+  color: var(--topic-text);
+}
+
+.technique-card__meta {
+  color: var(--topic-text);
+  font-weight: 600;
+}
+
+.technique-card__tools {
+  color: var(--topic-muted);
+}
+
+.guru-card--closing blockquote {
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .technique-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

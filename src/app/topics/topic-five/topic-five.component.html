@@ -1,0 +1,242 @@
+<section class="lesson-panel lesson-panel--topic-five">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Tema 5</span>
+      <h2>Análisis de requisitos</h2>
+    </div>
+    <p>
+      El tema organiza la segunda fase de ingeniería de requisitos como tutorial guiado:
+      cambio de paradigma, pasos clásicos que siguen vigentes, criterios IEEE de calidad y
+      prácticas aumentadas de análisis para 2026.
+    </p>
+  </div>
+
+  <section class="topic-five-hero-strip" aria-label="Resumen operativo del tema">
+    @for (meta of moduleMeta(); track meta.label) {
+      <article class="topic-five-hero-card">
+        <span>{{ meta.label }}</span>
+        <strong [innerHTML]="formatLabel(meta.value)"></strong>
+      </article>
+    }
+  </section>
+
+  <div class="lesson-layout">
+    <aside class="slide-rail">
+      <div class="slide-rail__top">
+        <span class="slide-rail__label">Ruta del tema</span>
+        <strong>{{ activeModuleIndex() + 1 }}/{{ modules.length }}</strong>
+      </div>
+
+      <div class="slide-progress">
+        <span class="slide-progress__bar" [style.width]="moduleProgress()"></span>
+      </div>
+
+      <div class="slide-tabs" role="tablist" aria-label="Módulos del tema 5">
+        @for (module of modules; track trackByIndex($index)) {
+          <button
+            type="button"
+            role="tab"
+            class="slide-tab"
+            [class.slide-tab--active]="$index === activeModuleIndex()"
+            [attr.aria-selected]="$index === activeModuleIndex()"
+            (click)="selectModule($index)"
+          >
+            <span class="slide-tab__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(moduleIcon(module))" /></svg>
+            </span>
+            <span>{{ module.label }}</span>
+            <strong>{{ module.eyebrow }}</strong>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <article #moduleStage class="slide-stage">
+      <div class="slide-stage__glow"></div>
+
+      <header class="slide-header slide-header--topic-five">
+        <div>
+          <span class="eyebrow">{{ activeModule().eyebrow }}</span>
+          <div class="slide-title-row">
+            <span class="slide-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(moduleIcon(activeModule()))" /></svg>
+            </span>
+            <h3 [innerHTML]="formatKeywords(activeModule().title)"></h3>
+          </div>
+        </div>
+        <div class="topic-five-objective-card">
+          <span>Objetivo del módulo</span>
+          <p [innerHTML]="formatKeywords(activeModule().objective)"></p>
+        </div>
+      </header>
+
+      <div class="slide-body slide-body--topic-five">
+        <section class="content-card content-card--topic-five-main">
+          <h4 class="section-card__title">
+            <span class="section-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 4h14v2H5V4Zm0 4h14v2H5V8Zm0 4h9v2H5v-2Zm0 4h9v2H5v-2Z" /></svg>
+            </span>
+            <span>Explicación del módulo</span>
+          </h4>
+
+          <div class="topic-five-reading-flow">
+            @for (paragraph of activeModule().paragraphs; track paragraph) {
+              <article class="topic-five-reading-block">
+                <p [innerHTML]="formatKeywords(paragraph)"></p>
+              </article>
+            }
+          </div>
+        </section>
+
+        @if (activeModule().checklist?.length) {
+          <section class="content-card content-card--accent">
+            <h4 class="section-card__title">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 11.6 6.7 9.3 5.3 10.7 9 14.4l10-10-1.4-1.4-8.6 8.6Z" /></svg>
+              </span>
+              <span>Paso a paso</span>
+            </h4>
+            <ol class="topic-five-checklist">
+              @for (item of activeModule().checklist; track item) {
+                <li [innerHTML]="formatKeywords(item)"></li>
+              }
+            </ol>
+          </section>
+        }
+
+        @if (activeModule().examples?.length) {
+          <section class="content-card content-card--summary">
+            <h4 class="section-card__title">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v2H4V5Zm0 6h16v2H4v-2Zm0 6h16v2H4v-2Z" /></svg>
+              </span>
+              <span>Ejemplos guiados</span>
+            </h4>
+
+            <div class="example-grid">
+              @for (example of activeModule().examples; track example.title; let exampleIndex = $index) {
+                <article class="example-card">
+                  <div class="example-card__header">
+                    <span class="example-card__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path [attr.d]="exampleIcon(exampleIndex)" /></svg>
+                    </span>
+                    <h5 [innerHTML]="formatKeywords(example.title)"></h5>
+                  </div>
+                  <p><strong>Situación:</strong> <span [innerHTML]="formatKeywords(example.situation)"></span></p>
+                  <p><strong>Análisis:</strong> <span [innerHTML]="formatKeywords(example.analysis)"></span></p>
+                  <p><strong>Resultado:</strong> <span [innerHTML]="formatKeywords(example.result)"></span></p>
+                </article>
+              }
+            </div>
+          </section>
+        }
+
+        @if (activeModule().prompt; as prompt) {
+          <section class="guru-card guru-card--prompt">
+            <h4 class="section-card__title section-card__title--guru">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m13 2 1.7 4.8L19.5 8l-4.8 1.3L13 14l-1.7-4.7L6.5 8l4.8-1.2L13 2Z" /></svg>
+              </span>
+              <span>Prompt de trabajo sugerido</span>
+            </h4>
+            <pre class="topic-five-prompt">{{ prompt }}</pre>
+          </section>
+        }
+
+        @if (activeModule().note; as note) {
+          <section class="callout-card">
+            <span class="callout-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 2 7v6c0 5.55 3.84 9.74 10 11 6.16-1.26 10-5.45 10-11V7L12 2Zm1 14h-2v-2h2v2Zm0-4h-2V7h2v5Z" /></svg>
+            </span>
+            <p [innerHTML]="formatKeywords(note)"></p>
+          </section>
+        }
+
+        <section class="guru-card guru-card--closing">
+          <h4 class="section-card__title section-card__title--guru">
+            <span class="section-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m13 2 1.7 4.8L19.5 8l-4.8 1.3L13 14l-1.7-4.7L6.5 8l4.8-1.2L13 2Z" /></svg>
+            </span>
+            <span>Cierre estratégico</span>
+          </h4>
+          <blockquote [innerHTML]="formatKeywords(activeModule().closing)"></blockquote>
+        </section>
+
+        @if (activeModuleIndex() === modules.length - 1) {
+          <section class="content-card">
+            <h4 class="section-card__title">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16v2H4V4Zm0 5h16v2H4V9Zm0 5h10v2H4v-2Zm0 5h10v2H4v-2Z" /></svg>
+              </span>
+              <span>Taller paso a paso</span>
+            </h4>
+
+            <div class="workshop-grid">
+              @for (item of workshop; track item.step) {
+                <article class="workshop-card">
+                  <h5 [innerHTML]="formatKeywords(item.step)"></h5>
+                  <p><strong>Qué hacer:</strong> <span [innerHTML]="formatKeywords(item.action)"></span></p>
+                  <p><strong>Ejemplo:</strong> <span [innerHTML]="formatKeywords(item.example)"></span></p>
+                </article>
+              }
+            </div>
+          </section>
+
+          <section class="content-card content-card--accent">
+            <h4 class="section-card__title">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5.5 3.8 9.7 9 11 5.2-1.3 9-5.5 9-11V6l-9-4Zm-1 13-3-3 1.4-1.4 1.6 1.6 4.6-4.6L17 9l-6 6Z" /></svg>
+              </span>
+              <span>Checklist IEEE para revisar requisitos</span>
+            </h4>
+
+            <div class="ieee-grid">
+              @for (item of ieeeChecklist; track item.criterion) {
+                <article class="ieee-card">
+                  <h5 [innerHTML]="formatKeywords(item.criterion)"></h5>
+                  <p [innerHTML]="formatKeywords(item.question)"></p>
+                </article>
+              }
+            </div>
+          </section>
+
+          <section class="guru-card">
+            <h4 class="section-card__title section-card__title--guru">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14v2H5V4Zm0 4h14v2H5V8Zm0 4h9v2H5v-2Zm0 4h9v2H5v-2Z" /></svg>
+              </span>
+              <span>Caso de práctica evaluable</span>
+            </h4>
+            <p class="guru-card__intro"><strong [innerHTML]="formatKeywords(practiceCase.title)"></strong></p>
+            <blockquote [innerHTML]="formatKeywords(practiceCase.rawInput)"></blockquote>
+            <ul class="topic-five-tasks">
+              @for (task of practiceCase.tasks; track task) {
+                <li [innerHTML]="formatKeywords(task)"></li>
+              }
+            </ul>
+            <p class="guru-card__source" [innerHTML]="formatKeywords(practiceCase.expectedFocus)"></p>
+          </section>
+        }
+      </div>
+
+      <footer class="slide-footer">
+        <button
+          type="button"
+          class="nav-button"
+          (click)="previousModule()"
+          [disabled]="activeModuleIndex() === 0"
+        >
+          Anterior
+        </button>
+        <button
+          type="button"
+          class="nav-button nav-button--primary"
+          (click)="nextModule()"
+          [disabled]="activeModuleIndex() === modules.length - 1"
+        >
+          Siguiente módulo
+        </button>
+      </footer>
+    </article>
+  </div>
+</section>

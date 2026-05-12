@@ -1,0 +1,51 @@
+{
+  "name": "Ingeniería de Software 2026",
+  "short_name": "Ing. Software",
+  "id": "/",
+  "description": "Aplicación académica del curso Ingeniería de Software 2026 con contenido interactivo y soporte offline.",
+  "theme_color": "#0f172a",
+  "background_color": "#f6f8fb",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "start_url": "/",
+  "lang": "es-CO",
+  "dir": "ltr",
+  "categories": ["education", "productivity", "reference"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Tema 5: Análisis de requisitos",
+      "short_name": "Tema 5",
+      "description": "Abrir directamente el módulo de análisis de requisitos.",
+      "url": "/"
+    },
+    {
+      "name": "Temario del curso",
+      "short_name": "Temario",
+      "description": "Abrir la navegación principal del curso.",
+      "url": "/"
+    }
+  ],
+  "icons": [
+    {
+      "src": "icons/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

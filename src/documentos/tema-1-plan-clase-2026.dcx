@@ -1,0 +1,50 @@
+PLAN DE CLASE DCX
+Tema 1: Introduccion a la Ingenieria de Software
+Asignatura: Ingenieria de Software
+Profesor: Arle Morales Ortiz
+Version: 2026
+Formato: apoyo web tutorial + apoyo de clase presencial
+
+1. Proposito
+Construir una sesion inicial de 90 minutos que explique que es la ingenieria de software, por que importa en 2026 y como se diferencia de programar.
+
+2. Resultado esperado del estudiante
+- Define software como programas + datos + documentacion.
+- Explica sus caracteristicas esenciales.
+- Diferencia entre programacion e ingenieria de software.
+- Aplica las 5 actividades marco a un caso contextualizado.
+- Identifica mitos y los reemplaza por criterios profesionales.
+
+3. Secuencia web implementada
+Nivel 1. Panorama: impacto del software en la vida real.
+Nivel 2. Concepto base: que es software.
+Nivel 3. Naturaleza del software: caracteristicas esenciales.
+Nivel 4. Disciplina: programar vs ingenieria.
+Nivel 5. Proceso: comunicacion, planificacion, modelado, construccion y despliegue.
+Nivel 6. Caso ABP: FoodieQuindio.
+Nivel 7. Pensamiento critico: mitos clasicos y mitos 2026.
+Nivel 8. Cierre: sintesis, reflexion y proyeccion del curso.
+
+4. Recursos didacticos
+- Proyector o pantalla.
+- Pizarra y notas adhesivas.
+- Acceso opcional a herramientas IA de apoyo.
+- Ticket de salida digital o fisico.
+
+5. Comentarios de gurus integrados
+- Brooks: la complejidad esencial no desaparece.
+- Pressman: la disciplina define el desarrollo profesional.
+- Booch: el diseño hace gobernable la complejidad.
+- Margaret Hamilton: el software exige confiabilidad real.
+- Humphrey: la calidad nace del proceso disciplinado.
+- Don Norman: la solucion debe resolver un problema humano.
+- Martin Fowler: la buena ingenieria favorece cambio seguro.
+- Sommerville: el software debe evolucionar como producto vivo.
+
+6. Uso esperado en clase
+- El profesor proyecta la aplicacion y avanza por niveles.
+- El estudiante usa la pagina como material de repaso posterior.
+- El caso practico se desarrolla en equipos y se discute con base en la interfaz.
+
+7. Nota
+Este archivo DCX funciona como version textual del plan adaptado para el proyecto web 2026.

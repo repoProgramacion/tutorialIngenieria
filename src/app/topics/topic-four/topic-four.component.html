@@ -1,0 +1,159 @@
+<section class="lesson-panel lesson-panel--topic-four">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Tema 4</span>
+      <h2>Elicitación de requisitos de software</h2>
+    </div>
+    <p>
+      El contenido conserva el texto base del tema y lo organiza como tutorial visual:
+      fundamento disciplinar, fase de elicitación y catálogo profesional de técnicas con su
+      contexto de uso y TIC de apoyo.
+    </p>
+  </div>
+
+  <div class="lesson-layout">
+    <aside class="slide-rail">
+      <div class="slide-rail__top">
+        <span class="slide-rail__label">Ruta del tema</span>
+        <strong>{{ activeModuleIndex() + 1 }}/{{ modules.length }}</strong>
+      </div>
+
+      <div class="slide-progress">
+        <span class="slide-progress__bar" [style.width]="moduleProgress()"></span>
+      </div>
+
+      <div class="slide-tabs" role="tablist" aria-label="Módulos del tema 4">
+        @for (module of modules; track trackByIndex($index)) {
+          <button
+            type="button"
+            role="tab"
+            class="slide-tab"
+            [class.slide-tab--active]="$index === activeModuleIndex()"
+            [attr.aria-selected]="$index === activeModuleIndex()"
+            (click)="selectModule($index)"
+          >
+            <span class="slide-tab__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(moduleIcon(module))" /></svg>
+            </span>
+            <span>{{ module.label }}</span>
+            <strong>{{ module.eyebrow }}</strong>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <article #moduleStage class="slide-stage">
+      <div class="slide-stage__glow"></div>
+
+      <header class="slide-header">
+        <div>
+          <span class="eyebrow">{{ activeModule().eyebrow }}</span>
+          <div class="slide-title-row">
+            <span class="slide-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(moduleIcon(activeModule()))" /></svg>
+            </span>
+            <h3>{{ activeModule().title }}</h3>
+          </div>
+        </div>
+        <p>{{ activeModule().objective }}</p>
+      </header>
+
+      <div class="slide-body slide-body--topic-four">
+        @if (activeModule().paragraphs?.length) {
+          <section class="content-card">
+            <h4 class="section-card__title">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14v2H5V4Zm0 4h14v2H5V8Zm0 4h9v2H5v-2Zm0 4h9v2H5v-2Z" /></svg>
+              </span>
+              <span>Desarrollo conceptual</span>
+            </h4>
+            @for (paragraph of activeModule().paragraphs; track paragraph) {
+              <p>{{ paragraph }}</p>
+            }
+          </section>
+        }
+
+        @if (activeModule().checklist?.length) {
+          <section class="content-card content-card--accent">
+            <h4 class="section-card__title">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 11.6 6.7 9.3 5.3 10.7 9 14.4l10-10-1.4-1.4-8.6 8.6Z" /></svg>
+              </span>
+              <span>En esta fase se debe</span>
+            </h4>
+            <ul class="topic-four-checklist">
+              @for (item of activeModule().checklist; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        @if (activeModule().techniques?.length) {
+          <section class="content-card content-card--summary">
+            <h4 class="section-card__title">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v2H4V5Zm0 6h16v2H4v-2Zm0 6h16v2H4v-2Z" /></svg>
+              </span>
+              <span>Técnicas del módulo</span>
+            </h4>
+
+            <div class="technique-grid">
+              @for (technique of activeModule().techniques; track technique.number) {
+                <article class="technique-card">
+                  <div class="technique-card__header">
+                    <span class="technique-card__badge">{{ technique.number }}</span>
+                    <h5>{{ technique.name }}</h5>
+                  </div>
+                  <p>{{ technique.description }}</p>
+                  <p class="technique-card__meta">{{ technique.context }}</p>
+                  <p class="technique-card__tools">{{ technique.tools }}</p>
+                </article>
+              }
+            </div>
+          </section>
+        }
+
+        @if (activeModule().note; as note) {
+          <section class="callout-card">
+            <span class="callout-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 2 7v6c0 5.55 3.84 9.74 10 11 6.16-1.26 10-5.45 10-11V7L12 2Zm1 14h-2v-2h2v2Zm0-4h-2V7h2v5Z" /></svg>
+            </span>
+            <p>{{ note }}</p>
+          </section>
+        }
+
+        @if (activeModule().closing; as closing) {
+          <section class="guru-card guru-card--closing">
+            <h4 class="section-card__title section-card__title--guru">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m13 2 1.7 4.8L19.5 8l-4.8 1.3L13 14l-1.7-4.7L6.5 8l4.8-1.2L13 2Z" /></svg>
+              </span>
+              <span>Cierre del módulo</span>
+            </h4>
+            <blockquote>{{ closing }}</blockquote>
+          </section>
+        }
+      </div>
+
+      <footer class="slide-footer">
+        <button
+          type="button"
+          class="nav-button"
+          (click)="previousModule()"
+          [disabled]="activeModuleIndex() === 0"
+        >
+          Anterior
+        </button>
+        <button
+          type="button"
+          class="nav-button nav-button--primary"
+          (click)="nextModule()"
+          [disabled]="activeModuleIndex() === modules.length - 1"
+        >
+          Siguiente módulo
+        </button>
+      </footer>
+    </article>
+  </div>
+</section>

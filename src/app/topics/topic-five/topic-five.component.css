@@ -1,0 +1,249 @@
+.lesson-panel--topic-five .slide-stage__glow {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.14), transparent 68%);
+}
+
+.topic-five-hero-strip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.topic-five-hero-card,
+.example-card,
+.workshop-card,
+.ieee-card,
+.topic-five-objective-card,
+.topic-five-reading-block {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.topic-five-hero-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+.topic-five-hero-card span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--topic-muted);
+}
+
+.topic-five-hero-card strong {
+  font-size: 1rem;
+  color: var(--topic-text);
+}
+
+.slide-header--topic-five {
+  align-items: stretch;
+}
+
+.topic-five-objective-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem 1.1rem;
+  align-content: start;
+  background: linear-gradient(180deg, rgba(255, 247, 237, 0.95), rgba(255, 255, 255, 0.94));
+}
+
+.topic-five-objective-card span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a3412;
+}
+
+.topic-five-objective-card p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.slide-body--topic-five {
+  display: grid;
+  gap: 1rem;
+}
+
+.slide-body--topic-five .content-card p,
+.slide-body--topic-five .callout-card p,
+.slide-body--topic-five .guru-card blockquote,
+.slide-body--topic-five .guru-card__source {
+  line-height: 1.75;
+}
+
+.content-card--topic-five-main {
+  padding-bottom: 1.35rem;
+}
+
+.topic-five-reading-flow,
+.example-grid,
+.workshop-grid,
+.ieee-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.topic-five-reading-flow {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.topic-five-reading-block {
+  padding: 1rem 1.05rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.topic-five-reading-block p,
+.example-card h5,
+.example-card p,
+.workshop-card h5,
+.workshop-card p,
+.ieee-card h5,
+.ieee-card p,
+.topic-five-prompt {
+  margin: 0;
+}
+
+.topic-five-checklist,
+.topic-five-tasks {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.topic-five-checklist {
+  padding-left: 1.2rem;
+}
+
+.topic-five-checklist li {
+  color: var(--topic-text);
+  line-height: 1.7;
+}
+
+.example-grid,
+.workshop-grid,
+.ieee-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.example-card,
+.workshop-card,
+.ieee-card {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.05);
+}
+
+.example-card__header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.example-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 14px;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--topic-accent-strong);
+}
+
+.example-card__icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+.example-card h5,
+.workshop-card h5,
+.ieee-card h5 {
+  font-size: 1rem;
+  color: var(--topic-text);
+}
+
+.example-card strong,
+.workshop-card strong {
+  color: var(--topic-text);
+}
+
+.ieee-card {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.92), rgba(255, 255, 255, 0.94));
+}
+
+.guru-card--prompt {
+  overflow: hidden;
+}
+
+.topic-five-prompt {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family:
+    'SFMono-Regular', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+    monospace;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: #f8fafc;
+}
+
+.guru-card--closing blockquote {
+  margin: 0;
+}
+
+.topic-five-tasks {
+  padding-left: 1.1rem;
+  color: #e2e8f0;
+}
+
+.topic-five-tasks li {
+  line-height: 1.7;
+}
+
+:host ::ng-deep .keyword {
+  display: inline;
+  padding: 0.08rem 0.42rem;
+  border-radius: 0.45rem;
+  background: rgba(249, 115, 22, 0.14);
+  color: #9a3412;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .topic-five-hero-strip,
+  .example-grid,
+  .workshop-grid,
+  .ieee-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .topic-five-hero-strip {
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-five-hero-card,
+  .topic-five-objective-card,
+  .topic-five-reading-block,
+  .example-card,
+  .workshop-card,
+  .ieee-card {
+    border-radius: 16px;
+  }
+
+  .example-card__header {
+    align-items: start;
+  }
+}

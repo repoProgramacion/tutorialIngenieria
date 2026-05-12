@@ -1,0 +1,18 @@
+.topic-three-session {
+  padding: 0.9rem 0 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.topic-three-session:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.topic-three-session__title {
+  margin: 0 0 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+}

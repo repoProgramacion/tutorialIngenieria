@@ -1,0 +1,195 @@
+<section class="course-shell" [class.course-shell--mobile-sheet-open]="isMobileTopicsOpen()">
+  <section class="mobile-nav" aria-label="Navegación móvil del curso">
+    <div class="mobile-nav__bar">
+      <button
+        type="button"
+        class="mobile-nav__menu"
+        [attr.aria-expanded]="isMobileTopicsOpen()"
+        aria-controls="mobile-topics-panel"
+        (click)="toggleMobileTopics()"
+      >
+        <span class="mobile-nav__menu-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="mobile-nav__menu-copy">
+          <strong>Temario</strong>
+          <small>15 temas disponibles</small>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-nav__current" (click)="focusCurrentTopic()">
+        <span class="mobile-nav__current-label">Tema activo</span>
+        <strong>{{ activeTopic().title }}</strong>
+      </button>
+    </div>
+
+    @if (isMobileTopicsOpen()) {
+      <div class="mobile-nav__overlay" (click)="closeMobileTopics()" aria-hidden="true"></div>
+    }
+
+    <section
+      id="mobile-topics-panel"
+      class="mobile-topics-sheet"
+      [class.mobile-topics-sheet--open]="isMobileTopicsOpen()"
+      [attr.aria-hidden]="!isMobileTopicsOpen()"
+    >
+      <div class="mobile-topics-sheet__header">
+        <div>
+          <span class="eyebrow">Acceso rápido</span>
+          <h2>Explora el tutorial sin perder contexto</h2>
+        </div>
+        <button type="button" class="mobile-topics-sheet__close" (click)="closeMobileTopics()">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="mobile-topics-sheet__summary">
+        <span>Tema {{ activeTopic().id }}</span>
+        <p>{{ activeTopic().summary }}</p>
+      </div>
+
+      <div class="mobile-topics-list">
+        @for (topic of topics; track trackByTopic($index, topic)) {
+          <button
+            type="button"
+            class="topic-card topic-card--mobile"
+            [class.topic-card--active]="topic.slug === activeTopicSlug()"
+            [class.topic-card--planned]="topic.status === 'planned'"
+            [disabled]="topic.status === 'planned'"
+            (click)="selectTopic(topic.slug)"
+          >
+            <div class="topic-card__top">
+              <span class="topic-card__index">Tema {{ topic.id }}</span>
+              <span class="topic-card__status">{{ topic.duration }}</span>
+            </div>
+            <strong>{{ topic.title }}</strong>
+            <p>{{ topic.summary }}</p>
+          </button>
+        }
+      </div>
+    </section>
+  </section>
+
+  <header class="hero-panel">
+    <div class="hero-copy">
+      <span class="eyebrow">Curso 2026</span>
+      <h1>{{ courseTitle }}</h1>
+      <p class="hero-subtitle">
+        Profesor: <strong>{{ professor }}</strong>
+      </p>
+      <p>Tutorial del curso de ingeniería de software.</p>
+    </div>
+
+    <div class="hero-card">
+      <span class="hero-card__label">Tema activo</span>
+      <strong>{{ activeTopic().title }}</strong>
+      <p>{{ activeTopic().summary }}</p>
+      @if (canInstall()) {
+        <button type="button" class="install-button" (click)="installApp()">
+          Instalar aplicación
+        </button>
+      } @else if (isStandalone()) {
+        <span class="hero-card__hint">PWA instalada y lista para uso rápido</span>
+      } @else {
+        <span class="hero-card__hint">Disponible para instalación en móvil y escritorio</span>
+      }
+    </div>
+  </header>
+
+  <section class="dashboard-grid">
+    <aside class="topics-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">Temario</span>
+          <h2>15 temas del curso</h2>
+        </div>
+      </div>
+
+      <div class="topic-list">
+        @for (topic of topics; track trackByTopic($index, topic)) {
+          <button
+            type="button"
+            class="topic-card"
+            [class.topic-card--active]="topic.slug === activeTopicSlug()"
+            [class.topic-card--planned]="topic.status === 'planned'"
+            [disabled]="topic.status === 'planned'"
+            (click)="selectTopic(topic.slug)"
+          >
+            <div class="topic-card__top">
+              <span class="topic-card__index">Tema {{ topic.id }}</span>
+              <span class="topic-card__status">{{ topic.duration }}</span>
+            </div>
+            <strong>{{ topic.title }}</strong>
+            <p>{{ topic.summary }}</p>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <aside class="support-panel">
+      @for (card of supportCards(); track trackByCard($index, card)) {
+        <section class="support-card">
+          <h3>
+            <span class="support-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(card.icon)" /></svg>
+            </span>
+            <span>{{ card.title }}</span>
+          </h3>
+          <ul>
+            @for (item of card.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </aside>
+  </section>
+
+  <section class="topic-stage">
+    @if (activeTopicSlug() === 'introduccion-ingenieria-software') {
+      <app-topic-one />
+    } @else if (activeTopicSlug() === 'calidad-software') {
+      <app-topic-two />
+    } @else if (activeTopicSlug() === 'requisitos-stakeholders') {
+      <app-topic-three />
+    } @else if (activeTopicSlug() === 'elicitacion-requisitos-software') {
+      <app-topic-four />
+    } @else if (activeTopicSlug() === 'analisis-requisitos') {
+      <app-topic-five />
+    } @else {
+      <section class="placeholder-card">
+        <span class="eyebrow">Próxima construcción</span>
+        <h2>Este tema se implementará como componente independiente</h2>
+        <p>
+          La arquitectura ya quedó lista para agregar rutas y componentes por tema sin volver a
+          mezclar toda la experiencia en el componente raíz.
+        </p>
+      </section>
+    }
+  </section>
+
+  <section
+    class="mobile-quick-actions"
+    [class.mobile-quick-actions--hidden]="isMobileTopicsOpen()"
+    aria-label="Acciones rápidas móviles"
+  >
+    <button type="button" class="mobile-quick-actions__item" (click)="toggleMobileTopics()">
+      <span>Temas</span>
+      <strong>{{ activeTopic().id }}/15</strong>
+    </button>
+
+    <button type="button" class="mobile-quick-actions__item" (click)="focusCurrentTopic()">
+      <span>Contenido</span>
+      <strong>Ir al tema</strong>
+    </button>
+
+    @if (canInstall()) {
+      <button type="button" class="mobile-quick-actions__item mobile-quick-actions__item--accent" (click)="installApp()">
+        <span>Aplicación</span>
+        <strong>Instalar</strong>
+      </button>
+    }
+  </section>
+</section>

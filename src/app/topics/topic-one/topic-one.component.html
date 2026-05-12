@@ -1,0 +1,154 @@
+<section class="lesson-panel">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Tema 1</span>
+      <h2>Introducción a la Ingeniería de Software</h2>
+    </div>
+    <p>
+      El contenido se presenta como tutorial visual, altamente estructurado, con foco
+      exclusivo en software moderno, flujo de valor continuo y áreas de aplicación al 2026.
+    </p>
+  </div>
+
+  <div class="lesson-layout">
+    <aside class="slide-rail">
+      <div class="slide-rail__top">
+        <span class="slide-rail__label">Ruta de aprendizaje</span>
+        <strong>{{ activeSlideIndex() + 1 }}/{{ slideSections.length }}</strong>
+      </div>
+
+      <div class="slide-progress">
+        <span class="slide-progress__bar" [style.width]="slideProgress()"></span>
+      </div>
+
+      <div class="slide-tabs" role="tablist" aria-label="Niveles del tema 1">
+        @for (slide of slideSections; track trackBySlide($index)) {
+          <button
+            type="button"
+            role="tab"
+            class="slide-tab"
+            [class.slide-tab--active]="$index === activeSlideIndex()"
+            [attr.aria-selected]="$index === activeSlideIndex()"
+            (click)="selectSlide($index)"
+          >
+            <span class="slide-tab__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(slide.icon)" /></svg>
+            </span>
+            <span>{{ slide.label }}</span>
+            <strong>{{ slide.eyebrow }}</strong>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <article #slideStage class="slide-stage">
+      <div class="slide-stage__glow"></div>
+
+      <header class="slide-header">
+        <div>
+          <span class="eyebrow">{{ activeSlide().eyebrow }}</span>
+          <div class="slide-title-row">
+            <span class="slide-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(activeSlide().icon)" /></svg>
+            </span>
+            <h3>{{ activeSlide().title }}</h3>
+          </div>
+        </div>
+        <p>{{ activeSlide().objective }}</p>
+      </header>
+
+      <div class="slide-body">
+        <section class="content-card">
+          <h4 class="section-card__title">
+            <span class="section-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 4h14v2H5V4Zm0 4h14v2H5V8Zm0 4h9v2H5v-2Zm0 4h9v2H5v-2Z" /></svg>
+            </span>
+            <span>Teoría</span>
+          </h4>
+          @for (paragraph of activeSlide().narrative; track paragraph) {
+            <p [innerHTML]="formatKeywords(paragraph)"></p>
+          }
+        </section>
+
+        <section class="content-card content-card--accent">
+          <h4 class="section-card__title">
+            <span class="section-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 9.5 8 10 4.6-.5 8-5 8-10V6l-8-4Zm1 14h-2v-2h2v2Zm0-4h-2V7h2v5Z" /></svg>
+            </span>
+            <span>Ideas clave explicadas</span>
+          </h4>
+          <ul>
+            @for (item of activeSlide().bullets; track item) {
+              <li [innerHTML]="formatKeywords(item)"></li>
+            }
+          </ul>
+        </section>
+
+        @if (activeSlide().practicalNote; as practical) {
+          <section class="guru-card">
+            <h4 class="section-card__title section-card__title--guru">
+              <span class="section-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10V7l-8-4Zm-2 9 1.4 1.4L15 9.8l1.4 1.4-5 5-2.8-2.8L10 12Z" /></svg>
+              </span>
+              <span>Práctico</span>
+            </h4>
+            <p class="guru-card__intro">
+              <strong>{{ practical.title }}</strong>
+            </p>
+            <blockquote>{{ practical.description }}</blockquote>
+            @if (practical.reference) {
+              <p class="guru-card__source">{{ practical.reference }}</p>
+            }
+          </section>
+        }
+
+        <section class="content-card content-card--summary">
+          <h4 class="section-card__title">
+            <span class="section-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m13 2 1.7 4.8L19.5 8l-4.8 1.3L13 14l-1.7-4.7L6.5 8l4.8-1.2L13 2Z" /></svg>
+            </span>
+            <span>Frase clave</span>
+          </h4>
+          <p [innerHTML]="formatKeywords(activeSlide().summaryLine)"></p>
+          <h4 class="section-card__title section-card__title--reflection">
+            <span class="section-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 15a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm1.6-7.2-.8.5c-.7.4-1.1.9-1.1 1.8V13h-2v-.6c0-1.5.7-2.5 1.9-3.2l1-.6c.6-.4.9-.8.9-1.4 0-1-.8-1.7-2-1.7-1.1 0-1.9.6-2.1 1.6H7.4c.2-2.1 1.9-3.5 4.3-3.5 2.5 0 4.1 1.4 4.1 3.5 0 1.3-.7 2.2-2.2 3Z" /></svg>
+            </span>
+            <span>Pregunta de reflexión</span>
+          </h4>
+          <p [innerHTML]="formatKeywords(activeSlide().reflectionQuestion)"></p>
+        </section>
+
+        @if (activeSlide().callout; as note) {
+          <section class="callout-card">
+            <span class="callout-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2 2 7v6c0 5.55 3.84 9.74 10 11 6.16-1.26 10-5.45 10-11V7L12 2Zm1 14h-2v-2h2v2Zm0-4h-2V7h2v5Z" />
+              </svg>
+            </span>
+            <p>{{ note }}</p>
+          </section>
+        }
+      </div>
+
+      <footer class="slide-footer">
+        <button
+          type="button"
+          class="nav-button"
+          (click)="previousSlide()"
+          [disabled]="activeSlideIndex() === 0"
+        >
+          Anterior
+        </button>
+        <button
+          type="button"
+          class="nav-button nav-button--primary"
+          (click)="nextSlide()"
+          [disabled]="activeSlideIndex() === slideSections.length - 1"
+        >
+          Siguiente nivel
+        </button>
+      </footer>
+    </article>
+  </div>
+</section>
