@@ -52,10 +52,10 @@
             <span class="slide-title-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path [attr.d]="iconPath(moduleIcon(activeModule()))" /></svg>
             </span>
-            <h3>{{ activeModule().title }}</h3>
+            <h3 [innerHTML]="formatKeywords(activeModule().title)"></h3>
           </div>
         </div>
-        <p>{{ activeModule().objective }}</p>
+        <p [innerHTML]="formatKeywords(activeModule().objective)"></p>
       </header>
 
       <div class="slide-body slide-body--topic-four">
@@ -68,7 +68,7 @@
               <span>Desarrollo conceptual</span>
             </h4>
             @for (paragraph of activeModule().paragraphs; track paragraph) {
-              <p>{{ paragraph }}</p>
+              <p [innerHTML]="formatKeywords(paragraph)"></p>
             }
           </section>
         }
@@ -83,7 +83,7 @@
             </h4>
             <ul class="topic-four-checklist">
               @for (item of activeModule().checklist; track item) {
-                <li>{{ item }}</li>
+                <li [innerHTML]="formatKeywords(item)"></li>
               }
             </ul>
           </section>
@@ -103,11 +103,11 @@
                 <article class="technique-card">
                   <div class="technique-card__header">
                     <span class="technique-card__badge">{{ technique.number }}</span>
-                    <h5>{{ technique.name }}</h5>
+                    <h5 [innerHTML]="formatKeywords(technique.name)"></h5>
                   </div>
-                  <p>{{ technique.description }}</p>
-                  <p class="technique-card__meta">{{ technique.context }}</p>
-                  <p class="technique-card__tools">{{ technique.tools }}</p>
+                  <p [innerHTML]="formatKeywords(technique.description)"></p>
+                  <p class="technique-card__meta" [innerHTML]="formatKeywords(technique.context)"></p>
+                  <p class="technique-card__tools" [innerHTML]="formatKeywords(technique.tools)"></p>
                 </article>
               }
             </div>
@@ -119,7 +119,7 @@
             <span class="callout-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 2 2 7v6c0 5.55 3.84 9.74 10 11 6.16-1.26 10-5.45 10-11V7L12 2Zm1 14h-2v-2h2v2Zm0-4h-2V7h2v5Z" /></svg>
             </span>
-            <p>{{ note }}</p>
+            <p [innerHTML]="formatKeywords(note)"></p>
           </section>
         }
 
@@ -131,7 +131,7 @@
               </span>
               <span>Cierre del módulo</span>
             </h4>
-            <blockquote>{{ closing }}</blockquote>
+            <blockquote [innerHTML]="formatKeywords(closing)"></blockquote>
           </section>
         }
       </div>

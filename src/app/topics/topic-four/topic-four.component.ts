@@ -40,6 +40,10 @@ export class TopicFourComponent {
     return index;
   }
 
+  formatKeywords(text: string): string {
+    return text.replace(/\*\*(.*?)\*\*/g, '<span class="keyword">$1</span>');
+  }
+
   iconPath(icon: 'book' | 'target' | 'group' | 'scenario' | 'spark'): string {
     const icons = {
       book: 'M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 0 5 22V4.5ZM7 4h11v14H7.5A4.5 4.5 0 0 0 7 18.03V4Zm-2 1v13a2 2 0 1 1 2 2H4V5h1Z',

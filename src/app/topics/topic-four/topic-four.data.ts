@@ -22,50 +22,50 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
   {
     label: 'Módulo 1',
     eyebrow: 'Fundamento',
-    title: 'Ingeniería de requisitos de software',
+    title: 'Ingeniería de **requisitos de software**',
     objective:
-      'Presentar la definición, propósito y criticidad de la ingeniería de requisitos dentro del ciclo de vida del software.',
+      'Presentar la **definición, propósito y criticidad** de la **ingeniería de requisitos** dentro del **ciclo de vida del software**.',
     paragraphs: [
-      'La ingeniería de requisitos es la disciplina dentro de la ingeniería de software encargada de descubrir, analizar, documentar, validar y gestionar los requisitos de un sistema. Su objetivo es entender qué necesita realmente el cliente y los usuarios, y traducir esas necesidades en especificaciones claras, completas y consistentes que sirvan como base para el diseño y desarrollo del software.',
-      'Es considerada una de las fases más críticas del ciclo de vida del software, porque los errores cometidos aquí se propagan y son mucho más costosos de corregir en etapas posteriores.',
-      'Se compone tradicionalmente de cinco actividades: elicitación (o educción), análisis, especificación, validación y gestión de requisitos.'
+      'La **ingeniería de requisitos** es la disciplina dentro de la ingeniería de software encargada de **descubrir, analizar, documentar, validar y gestionar** los requisitos de un sistema. Su objetivo es entender qué necesita realmente el cliente y los usuarios, y traducir esas necesidades en **especificaciones claras, completas y consistentes** que sirvan como base para el diseño y desarrollo del software.',
+      'Es considerada una de las **fases más críticas** del ciclo de vida del software, porque los errores cometidos aquí se propagan y son mucho más costosos de corregir en etapas posteriores.',
+      'Se compone tradicionalmente de cinco actividades: **elicitación, análisis, especificación, validación** y **gestión de requisitos**.'
     ],
     closing:
-      'La calidad del producto empieza por la calidad de lo que se entiende y se documenta antes de construir.'
+      'La **calidad del producto** empieza por la calidad de lo que se entiende y se documenta antes de construir.'
   },
   {
     label: 'Módulo 2',
     eyebrow: 'Elicitación',
-    title: 'La Fase de Elicitación',
+    title: 'La **Fase de Elicitación**',
     objective:
-      'Explicar qué ocurre en la primera actividad de la ingeniería de requisitos y qué debe lograrse antes de pasar al análisis y la especificación.',
+      'Explicar qué ocurre en la **primera actividad** de la ingeniería de requisitos y qué debe lograrse antes de pasar al **análisis** y la **especificación**.',
     paragraphs: [
-      'La elicitación (también llamada educción o captura de requisitos) es la primera actividad y consiste en descubrir y extraer los requisitos del sistema interactuando con las partes interesadas (stakeholders): usuarios, clientes, expertos del dominio, gerentes, reguladores, etc.',
+      'La **elicitación** (también llamada **educción** o **captura de requisitos**) es la primera actividad y consiste en **descubrir y extraer** los requisitos del sistema interactuando con las partes interesadas (**stakeholders**): usuarios, clientes, expertos del dominio, gerentes, reguladores, etc.',
       'En esta fase se debe:'
     ],
     checklist: [
-      'Identificar a los stakeholders relevantes y comprender sus roles, intereses e influencia.',
-      'Comprender el dominio del problema, el contexto organizacional y los procesos de negocio existentes.',
-      'Identificar las fuentes de información (personas, documentos, sistemas legados, normativas).',
-      'Descubrir las necesidades reales, distinguiendo entre lo que los usuarios dicen que quieren, lo que realmente necesitan y lo que es factible.',
-      'Detectar requisitos funcionales (qué debe hacer el sistema) y no funcionales (rendimiento, seguridad, usabilidad, etc.).',
-      'Identificar restricciones técnicas, legales, presupuestales y temporales.',
-      'Resolver conflictos entre los intereses de distintos stakeholders.',
-      'Documentar de forma preliminar lo descubierto para llevarlo a las fases de análisis y especificación.'
+      'Identificar a los **stakeholders relevantes** y comprender sus **roles, intereses e influencia**.',
+      'Comprender el **dominio del problema**, el **contexto organizacional** y los **procesos de negocio existentes**.',
+      'Identificar las **fuentes de información** (personas, documentos, sistemas legados, normativas).',
+      'Descubrir las **necesidades reales**, distinguiendo entre lo que los usuarios dicen que quieren, lo que realmente necesitan y lo que es factible.',
+      'Detectar **requisitos funcionales** (qué debe hacer el sistema) y **no funcionales** (rendimiento, seguridad, usabilidad, etc.).',
+      'Identificar **restricciones técnicas, legales, presupuestales y temporales**.',
+      'Resolver **conflictos** entre los intereses de distintos stakeholders.',
+      'Documentar de forma preliminar lo descubierto para llevarlo a las fases de **análisis** y **especificación**.'
     ],
     note:
-      'Es una fase iterativa: rara vez se logra una elicitación completa en una sola ronda, ya que los requisitos suelen evolucionar conforme los stakeholders entienden mejor el sistema.'
+      'Es una **fase iterativa**: rara vez se logra una elicitación completa en una sola ronda, ya que los requisitos suelen evolucionar conforme los stakeholders entienden mejor el sistema.'
   },
   {
     label: 'Módulo 3',
     eyebrow: 'Tradicionales',
-    title: 'Técnicas Tradicionales',
+    title: '**Técnicas Tradicionales**',
     objective:
       'Organizar las técnicas clásicas de elicitación con su descripción, contexto de aplicación y TIC de apoyo.',
     techniques: [
       {
         number: 1,
-        name: 'Entrevistas',
+        name: '**Entrevistas**',
         description:
           'Conversaciones planificadas (estructuradas, semiestructuradas o abiertas) con stakeholders para conocer sus necesidades.',
         context:
@@ -75,7 +75,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 2,
-        name: 'Cuestionarios y encuestas',
+        name: '**Cuestionarios y encuestas**',
         description:
           'Preguntas escritas distribuidas a muchos usuarios para obtener datos cuantitativos o cualitativos.',
         context:
@@ -85,7 +85,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 3,
-        name: 'Análisis de documentación',
+        name: '**Análisis de documentación**',
         description:
           'Revisión de manuales, normativas, contratos, reportes existentes, formularios y documentos del sistema actual.',
         context:
@@ -95,7 +95,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 4,
-        name: 'Observación (etnografía pasiva)',
+        name: '**Observación** (etnografía pasiva)',
         description:
           'El analista observa cómo trabajan los usuarios en su entorno real sin interferir.',
         context:
@@ -105,7 +105,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 5,
-        name: 'Introspección',
+        name: '**Introspección**',
         description:
           'El analista se basa en su experiencia y conocimiento previo para suponer requisitos.',
         context:
@@ -120,7 +120,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
   {
     label: 'Módulo 4',
     eyebrow: 'Colaborativas',
-    title: 'Técnicas Grupales y Colaborativas',
+    title: '**Técnicas Grupales y Colaborativas**',
     objective:
       'Mostrar técnicas orientadas a consenso, ideación y contraste de perspectivas entre múltiples stakeholders.',
     techniques: [
@@ -167,7 +167,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
   {
     label: 'Módulo 5',
     eyebrow: 'Escenarios',
-    title: 'Técnicas Basadas en Modelos y Escenarios',
+    title: '**Técnicas Basadas en Modelos y Escenarios**',
     objective:
       'Presentar técnicas que facilitan comprender interacción, flujo de uso y reacción del usuario frente a representaciones del sistema.',
     techniques: [
@@ -206,13 +206,13 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
   {
     label: 'Módulo 6',
     eyebrow: 'Modernas',
-    title: 'Técnicas Ágiles y Modernas',
+    title: '**Técnicas Ágiles y Modernas**',
     objective:
       'Sintetizar enfoques contemporáneos de elicitación para productos iterativos, ecosistemas digitales y trabajo asistido por datos e IA.',
     techniques: [
       {
         number: 13,
-        name: 'Historias de usuario (User Stories)',
+        name: '**Historias de usuario** (User Stories)',
         description:
           'Descripciones cortas en formato "Como [rol], quiero [acción], para [beneficio]".',
         context:
@@ -222,7 +222,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 14,
-        name: 'Personas y Mapas de Empatía',
+        name: '**Personas y Mapas de Empatía**',
         description:
           'Creación de perfiles ficticios pero realistas de usuarios típicos para guiar el diseño.',
         context:
@@ -231,7 +231,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 15,
-        name: 'Customer Journey Mapping',
+        name: '**Customer Journey Mapping**',
         description:
           'Mapeo del recorrido completo del usuario al interactuar con un producto o servicio, identificando puntos de dolor y oportunidades.',
         context:
@@ -240,7 +240,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 16,
-        name: 'Design Thinking',
+        name: '**Design Thinking**',
         description:
           'Enfoque iterativo centrado en el usuario que combina empatía, ideación, prototipado y prueba.',
         context:
@@ -249,7 +249,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 17,
-        name: 'Event Storming',
+        name: '**Event Storming**',
         description:
           'Técnica colaborativa donde se modelan procesos de negocio mediante notas adhesivas que representan eventos del dominio.',
         context:
@@ -259,7 +259,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 18,
-        name: 'Etnografía digital y analítica de uso',
+        name: '**Etnografía digital y analítica de uso**',
         description:
           'Análisis de comportamiento real de los usuarios en sistemas existentes mediante datos de uso.',
         context:
@@ -269,7 +269,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 19,
-        name: 'A/B Testing y experimentación',
+        name: '**A/B Testing y experimentación**',
         description:
           'Probar variantes de funcionalidad con usuarios reales para descubrir qué requisitos generan más valor.',
         context:
@@ -279,7 +279,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 20,
-        name: 'Crowdsourcing de requisitos',
+        name: '**Crowdsourcing de requisitos**',
         description:
           'Recolección masiva de ideas y necesidades a través de comunidades de usuarios.',
         context:
@@ -289,7 +289,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 21,
-        name: 'Minería de procesos (Process Mining)',
+        name: '**Minería de procesos** (Process Mining)',
         description:
           'Descubrimiento automático de procesos a partir de logs de sistemas existentes.',
         context:
@@ -299,7 +299,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 22,
-        name: 'Elicitación asistida por IA',
+        name: '**Elicitación asistida por IA**',
         description:
           'Uso de modelos de lenguaje para analizar grandes volúmenes de documentación, transcripciones o tickets, y proponer requisitos o detectar inconsistencias.',
         context:
@@ -309,7 +309,7 @@ export const TOPIC_FOUR_MODULES: TopicFourModule[] = [
       },
       {
         number: 23,
-        name: 'Realidad Virtual y Aumentada para elicitación',
+        name: '**Realidad Virtual y Aumentada para elicitación**',
         description:
           'Inmersión de stakeholders en entornos simulados para entender mejor sus necesidades, especialmente en sistemas físicos o espaciales.',
         context:

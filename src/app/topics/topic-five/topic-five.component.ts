@@ -64,37 +64,7 @@ export class TopicFiveComponent {
   }
 
   formatKeywords(text: string): string {
-    const manual = text.replace(/\*\*(.*?)\*\*/g, '<span class="keyword">$1</span>');
-    const terms = [
-      'ISO/IEC/IEEE 29148',
-      'IEEE 29148',
-      'stakeholders',
-      'win-win',
-      'MoSCoW',
-      'requisitos funcionales',
-      'requisitos no funcionales',
-      'restricciones',
-      'verificable',
-      'trazable',
-      'factible',
-      'ambigüedad',
-      'ambigüedades',
-      'privacidad por diseño',
-      'sesgo',
-      'gemelos digitales',
-      'LLM',
-      'IA',
-      'trade-off'
-    ];
-
-    return terms.reduce(
-      (content, term) =>
-        content.replace(
-          new RegExp(`(^|[^>])(${this.escapeRegExp(term)})(?![^<]*>)`, 'gi'),
-          '$1<span class="keyword">$2</span>'
-        ),
-      manual
-    );
+    return text.replace(/\*\*(.*?)\*\*/g, '<span class="keyword">$1</span>');
   }
 
   formatLabel(text: string): string {
@@ -151,11 +121,6 @@ export class TopicFiveComponent {
 
     return icons[index % icons.length];
   }
-
-  private escapeRegExp(value: string): string {
-    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  }
-
   private scrollToActiveContent(): void {
     if (typeof window === 'undefined' || !window.matchMedia('(max-width: 720px)').matches) {
       return;
