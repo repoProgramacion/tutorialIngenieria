@@ -6,6 +6,9 @@ import { TopicFiveComponent } from '../topics/topic-five/topic-five.component';
 import { TopicFourComponent } from '../topics/topic-four/topic-four.component';
 import { TopicThreeComponent } from '../topics/topic-three/topic-three.component';
 import { TopicTwoComponent } from '../topics/topic-two/topic-two.component';
+import { TopicSixComponent } from '../topics/topic-six/topic-six.component';
+import { TopicSevenComponent } from '../topics/topic-seven/topic-seven.component';
+import { TopicEightComponent } from '../topics/topic-eight/topic-eight.component';
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -15,7 +18,17 @@ type BeforeInstallPromptEvent = Event & {
 @Component({
   selector: 'app-course-page',
   standalone: true,
-  imports: [CommonModule, TopicOneComponent, TopicTwoComponent, TopicThreeComponent, TopicFourComponent, TopicFiveComponent],
+  imports: [
+    CommonModule,
+    TopicOneComponent,
+    TopicTwoComponent,
+    TopicThreeComponent,
+    TopicFourComponent,
+    TopicFiveComponent,
+    TopicSixComponent,
+    TopicSevenComponent,
+    TopicEightComponent
+  ],
   templateUrl: './course-page.component.html',
   styleUrl: './course-page.component.css'
 })
@@ -35,6 +48,11 @@ export class CoursePageComponent {
   constructor() {
     if (typeof window === 'undefined') {
       return;
+    }
+
+    const requestedTopic = new URL(window.location.href).searchParams.get('tema');
+    if (requestedTopic && this.topics.some((topic) => topic.slug === requestedTopic && topic.status !== 'planned')) {
+      this.activeTopicSlug.set(requestedTopic);
     }
 
     this.isStandalone.set(this.detectStandaloneMode());
@@ -95,14 +113,30 @@ export class CoursePageComponent {
     },
     {
       id: 6,
-      title: 'Calidad y mantenimiento',
-      slug: 'calidad-mantenimiento',
-      status: 'planned',
-      duration: 'Pendiente',
-      summary: 'Aseguramiento de calidad y evolución continua del software.'
+      title: 'Validación y gestión de requisitos',
+      slug: 'validacion-gestion-requisitos',
+      status: 'available',
+      duration: 'Tema activo',
+      summary: 'Etapas posteriores al análisis: validación, técnicas, trazabilidad y control de cambios.'
     },
     {
       id: 7,
+      title: 'Modelado de software y UML',
+      slug: 'modelado-software-uml',
+      status: 'available',
+      duration: 'Tema activo',
+      summary: 'Qué es UML, notaciones, clasificación vigente de diagramas y uso por etapa del desarrollo.'
+    },
+    {
+      id: 8,
+      title: 'Diseño del sistema',
+      slug: 'diseno-sistema',
+      status: 'available',
+      duration: 'Tema activo',
+      summary: 'Diseño de la solución, arquitectura, modularidad, interfaces, datos y atributos de calidad.'
+    },
+    {
+      id: 9,
       title: 'Gestión de proyectos',
       slug: 'gestion-proyectos',
       status: 'planned',
@@ -110,7 +144,7 @@ export class CoursePageComponent {
       summary: 'Planificación, seguimiento y coordinación del trabajo de desarrollo.'
     },
     {
-      id: 8,
+      id: 10,
       title: 'DevOps y entrega continua',
       slug: 'devops-entrega',
       status: 'planned',
@@ -118,7 +152,7 @@ export class CoursePageComponent {
       summary: 'Integración, despliegue y operación continua de productos de software.'
     },
     {
-      id: 9,
+      id: 11,
       title: 'Seguridad de software',
       slug: 'seguridad-software',
       status: 'planned',
@@ -126,7 +160,7 @@ export class CoursePageComponent {
       summary: 'Protección de aplicaciones, datos y servicios frente a riesgos.'
     },
     {
-      id: 10,
+      id: 12,
       title: 'Datos e inteligencia artificial',
       slug: 'datos-ia',
       status: 'planned',
@@ -134,7 +168,7 @@ export class CoursePageComponent {
       summary: 'Uso de datos y modelos inteligentes dentro de soluciones modernas.'
     },
     {
-      id: 11,
+      id: 13,
       title: 'Ingeniería de plataformas',
       slug: 'ingenieria-plataformas',
       status: 'planned',
@@ -142,7 +176,7 @@ export class CoursePageComponent {
       summary: 'Plataformas internas que aceleran desarrollo, operación y escalabilidad.'
     },
     {
-      id: 12,
+      id: 14,
       title: 'Sostenibilidad y ética',
       slug: 'sostenibilidad-etica',
       status: 'planned',
@@ -150,28 +184,12 @@ export class CoursePageComponent {
       summary: 'Impacto responsable del software en lo técnico, social y ambiental.'
     },
     {
-      id: 13,
+      id: 15,
       title: 'Escalabilidad y resiliencia',
       slug: 'escalabilidad-resiliencia',
       status: 'planned',
       duration: 'Pendiente',
       summary: 'Capacidad del sistema para crecer, resistir y recuperarse.'
-    },
-    {
-      id: 14,
-      title: 'Roles y liderazgo técnico',
-      slug: 'roles-liderazgo',
-      status: 'planned',
-      duration: 'Pendiente',
-      summary: 'Funciones profesionales y conducción técnica dentro de equipos modernos.'
-    },
-    {
-      id: 15,
-      title: 'Tendencias al 2026',
-      slug: 'tendencias-2026',
-      status: 'planned',
-      duration: 'Pendiente',
-      summary: 'Panorama actual de cambios, retos y dirección de la disciplina.'
     }
   ];
 
@@ -301,6 +319,102 @@ export class CoursePageComponent {
           '¿Qué diferencia práctica hay entre un requisito funcional, uno no funcional y una restricción?',
           '¿Por qué decir “rápido” o “fácil” todavía no constituye un requisito útil?',
           '¿Qué riesgos aparecen si un equipo acepta sugerencias de IA sin auditoría de dominio ni validación ética?'
+        ]
+      }
+    ],
+    'validacion-gestion-requisitos': [
+      {
+        title: 'Ruta del tutorial',
+        icon: 'map',
+        items: [
+          'Qué es la validación de requisitos y cómo confirma necesidad, corrección y aceptación.',
+          'Técnicas de validación: revisiones, inspecciones, prototipos, walkthroughs y pruebas de aceptación.',
+          'Qué es la gestión de requisitos y cómo controla versiones, cambios, estados y prioridades.',
+          'Trazabilidad, línea base, control de cambios y ciclo completo aplicable a proyectos reales.'
+        ]
+      },
+      {
+        title: 'Ideas fuerza',
+        icon: 'spark',
+        items: [
+          'Validar requisitos evita construir una solución técnicamente correcta para un problema equivocado.',
+          'Gestionar requisitos no bloquea el cambio: lo vuelve visible, evaluable y trazable.',
+          'La trazabilidad conecta necesidad, diseño, código, prueba y entrega.',
+          'Una línea base permite controlar el alcance sin perder capacidad de adaptación.'
+        ]
+      },
+      {
+        title: 'Preguntas para clase',
+        icon: 'question',
+        items: [
+          '¿Qué diferencia práctica hay entre verificar y validar un requisito?',
+          '¿Qué técnica usarías para validar un requisito ambiguo de experiencia de usuario?',
+          '¿Qué riesgos aparecen si un cambio se implementa sin analizar impacto?',
+          '¿Cómo demostrarías que un requisito aprobado sí llegó a prueba y entrega?'
+        ]
+      }
+    ],
+    'modelado-software-uml': [
+      {
+        title: 'Ruta del tutorial',
+        icon: 'map',
+        items: [
+          'Qué es UML y por qué sigue vigente como lenguaje de modelado.',
+          'Notaciones principales: actores, clases, relaciones, mensajes, estados y nodos.',
+          'Clasificación actual: diagramas estructurales, de comportamiento e interacción.',
+          'Para qué sirve cada diagrama y en qué etapa del desarrollo puede usarse.'
+        ]
+      },
+      {
+        title: 'Ideas fuerza',
+        icon: 'spark',
+        items: [
+          'UML no es una metodología: es un lenguaje visual para comunicar modelos de software.',
+          'Cada diagrama responde una pregunta distinta sobre estructura, comportamiento, interacción o despliegue.',
+          'En 2026 conviene usar UML de forma ligera, trazable y conectada con decisiones reales.',
+          'Un buen modelo ayuda a validar requisitos, diseñar, probar, desplegar y mantener el sistema.'
+        ]
+      },
+      {
+        title: 'Preguntas para clase',
+        icon: 'question',
+        items: [
+          '¿Qué problema aparece cuando se intenta explicar todo el sistema con un solo diagrama?',
+          '¿Qué diagrama usarías para validar alcance con un cliente y cuál para diseñar una API?',
+          '¿En qué casos un diagrama de estados es más útil que uno de actividad?',
+          '¿Cómo mantendrías UML actualizado en un proyecto ágil?'
+        ]
+      }
+    ],
+    'diseno-sistema': [
+      {
+        title: 'Ruta del tutorial',
+        icon: 'map',
+        items: [
+          'Qué significa diseñar un sistema después de requisitos.',
+          'Arquitectura, modularidad, responsabilidades e interfaces.',
+          'Diseño de datos, servicios, interacción y despliegue.',
+          'Trade-offs entre atributos de calidad: seguridad, rendimiento, mantenibilidad y escalabilidad.'
+        ]
+      },
+      {
+        title: 'Ideas fuerza',
+        icon: 'spark',
+        items: [
+          'Diseñar es transformar requisitos en una solución construible, verificable y mantenible.',
+          'La estructura del sistema debe expresar responsabilidades claras y dependencias controladas.',
+          'Cada decisión de diseño favorece unos atributos de calidad y sacrifica otros.',
+          'Un buen diseño permite cambiar, probar, desplegar y operar el sistema con menor fricción.'
+        ]
+      },
+      {
+        title: 'Preguntas para clase',
+        icon: 'question',
+        items: [
+          '¿Qué decisiones de diseño conviene tomar antes de empezar a codificar?',
+          '¿Cómo afecta una mala separación de responsabilidades al mantenimiento?',
+          '¿Qué atributo de calidad priorizarías en una PWA académica y por qué?',
+          '¿Qué evidencia usarías para defender una arquitectura frente a otra?'
         ]
       }
     ],

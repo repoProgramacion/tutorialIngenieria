@@ -1,0 +1,107 @@
+.lesson-panel--topic-seven .slide-stage__glow {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.15), transparent 68%);
+}
+
+.lesson-panel--topic-seven .topic-five-objective-card {
+  background: linear-gradient(180deg, rgba(240, 253, 250, 0.96), rgba(255, 255, 255, 0.94));
+}
+
+.lesson-panel--topic-seven .topic-five-objective-card span {
+  color: #0f766e;
+}
+
+.uml-index {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(20, 184, 166, 0.2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+}
+
+.uml-index h3 {
+  margin: 0.25rem 0 0;
+  color: var(--topic-text);
+}
+
+.uml-index__chips,
+.uml-list-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.uml-index__chips {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.uml-index__chips span,
+.uml-list-card {
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  border-radius: 14px;
+  background: rgba(240, 253, 250, 0.76);
+  color: #134e4a;
+}
+
+.uml-index__chips span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.65rem;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.uml-list-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.uml-list-card {
+  padding: 0.95rem 1rem;
+  line-height: 1.65;
+}
+
+.uml-notation-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.uml-notation-list li {
+  line-height: 1.65;
+  color: var(--topic-text);
+}
+
+:host ::ng-deep .keyword {
+  background: rgba(20, 184, 166, 0.14);
+  color: #0f766e;
+}
+
+@media (max-width: 1180px) {
+  .uml-index__chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .uml-list-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .uml-index {
+    border-radius: 16px;
+    margin-bottom: 1rem;
+  }
+
+  .uml-index__chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

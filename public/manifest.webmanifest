@@ -16,10 +16,10 @@
   "prefer_related_applications": false,
   "shortcuts": [
     {
-      "name": "Tema 5: Análisis de requisitos",
-      "short_name": "Tema 5",
-      "description": "Abrir directamente el módulo de análisis de requisitos.",
-      "url": "/"
+      "name": "Tema 7: Modelado de software y UML",
+      "short_name": "Tema 7",
+      "description": "Abrir el tutorial de UML y diagramas.",
+      "url": "/?tema=modelado-software-uml"
     },
     {
       "name": "Temario del curso",
